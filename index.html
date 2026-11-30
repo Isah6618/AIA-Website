@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIA | Connect, Chat & Create</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">A</span><span>AIA<small>CONNECT · CHAT · CREATE</small></span></a>
+    <div id="top-user" class="top-user hidden"></div>
+  </header>
+
+  <main>
+    <section id="auth-view" class="auth-layout">
+      <div class="hero">
+        <div class="eyebrow">YOUR DIGITAL SPACE</div>
+        <h1>Bring your ideas<br><span>together.</span></h1>
+        <p>Create an account, connect with people, arrange meetings and get help from your AI assistant — all in one place.</p>
+        <div class="feature-pills"><span>✦ AI assistant</span><span>◎ Live chat</span><span>▣ Meetings</span></div>
+      </div>
+      <div class="auth-card">
+        <div class="tabs"><button class="tab active" data-tab="login">Log in</button><button class="tab" data-tab="register">Create account</button></div>
+        <form id="login-form" class="auth-form">
+          <h2>Welcome back</h2><p class="muted">Log in to continue to your AIA space.</p>
+          <label>Email address<input name="email" type="email" required placeholder="you@example.com"></label>
+          <label>Password<input name="password" type="password" required placeholder="Your password"></label>
+          <button class="primary" type="submit">Log in <span>→</span></button>
+        </form>
+        <form id="register-form" class="auth-form hidden">
+          <h2>Create your account</h2><p class="muted">Join AIA in a few simple steps.</p>
+          <label>Full name<input name="name" required minlength="2" placeholder="Your full name"></label>
+          <label>Email address<input name="email" type="email" required placeholder="you@example.com"></label>
+          <label>Password<input name="password" type="password" required minlength="8" placeholder="At least 8 characters"></label>
+          <button class="primary" type="submit">Create account <span>→</span></button>
+        </form>
+        <p id="auth-message" class="notice" role="status"></p>
+      </div>
+    </section>
+
+    <section id="app-view" class="app-layout hidden">
+      <aside class="sidebar">
+        <div class="side-label">WORKSPACE</div>
+        <button class="nav active" data-page="chat">◉ <span>Community chat</span></button>
+        <button class="nav" data-page="ai">✦ <span>AIA Assistant</span><b>AI</b></button>
+        <button class="nav" data-page="meetings">▣ <span>Meetings</span></button>
+        <div class="side-bottom"><div class="avatar" id="avatar">A</div><div><strong id="side-name">Member</strong><small> AIA member</small></div><button id="logout" class="logout">↗</button></div>
+      </aside>
+
+      <section class="workspace">
+        <div id="page-chat" class="page">
+          <div class="page-heading"><div><div class="eyebrow">COMMUNITY</div><h2>Community chat</h2><p class="muted">Share messages with other signed-in AIA members.</p></div><span class="online-dot">● Connected</span></div>
+          <div class="chat-panel"><div id="messages" class="messages"><div class="empty">Loading messages…</div></div>
+            <form id="chat-form" class="composer"><input id="chat-input" maxlength="2000" placeholder="Write a message…" required><button class="send" aria-label="Send message">↑</button></form>
+          </div>
+        </div>
+
+        <div id="page-ai" class="page hidden">
+          <div class="page-heading"><div><div class="eyebrow">POWERED BY AI</div><h2>Meet your AIA Assistant</h2><p class="muted">Ask questions, explore ideas and get help with your work.</p></div><span class="ai-tag">✦ AI</span></div>
+          <div class="ai-panel"><div class="ai-welcome"><div class="ai-orb">✦</div><h3>How can I help today?</h3><p class="muted">Ask AIA Assistant anything you would like help understanding or creating.</p></div><div id="ai-messages" class="ai-messages"></div>
+            <form id="ai-form" class="composer"><input id="ai-input" maxlength="4000" placeholder="Message AIA Assistant…" required><button class="send">↑</button></form>
+          </div>
+          <p class="fine-print">AI responses can make mistakes. Check important information.</p>
+        </div>
+
+        <div id="page-meetings" class="page hidden">
+          <div class="page-heading"><div><div class="eyebrow">SCHEDULE</div><h2>Your meetings</h2><p class="muted">Create and keep track of your upcoming meetings.</p></div></div>
+          <div class="start-call-card">
+            <div><strong>Start a video call now</strong><p class="muted">Create a private one-to-one room or a group room and share its invite link.</p></div>
+            <div class="start-call-actions"><button id="start-private" class="secondary" type="button">Private call</button><button id="start-group" class="primary compact" type="button">Group call</button></div>
+          </div>
+          <div class="meeting-grid">
+            <form id="meeting-form" class="meeting-card"><h3>＋ Schedule a meeting</h3><label>Meeting title<input name="title" required maxlength="100" placeholder="e.g. Project discussion"></label><label>Date and time<input name="meeting_time" type="datetime-local" required></label><label>Meeting type<select name="meeting_type"><option value="private">Private (one-to-one)</option><option value="group" selected>Group meeting</option></select></label><button class="primary">Save meeting <span>→</span></button><p class="fine-print">A video room link will be created automatically. Share it with the people you invite.</p><p id="meeting-message" class="notice"></p></form>
+            <div class="meeting-card"><h3>Upcoming meetings</h3><div id="meeting-list" class="meeting-list"><p class="muted">Loading your meetings…</p></div></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> AIA. All rights reserved.</footer>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body>
+</html>
