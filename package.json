@@ -5,10 +5,10 @@
   "description": "AIA account, chat, meetings and AI starter website",
   "main": "server.js",
   "scripts": {"start": "node server.js"},
-  "engines": {"node": ">=18"},
+  "engines": {"node": ">=22"},
   "dependencies": {
     "bcryptjs": "^2.4.3",
-    "better-sqlite3": "^9.2.2",
+    "better-sqlite3": "^11.8.1",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
     "socket.io": "^4.8.1"
