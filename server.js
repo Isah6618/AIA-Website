@@ -47,13 +47,7 @@ db.exec(`
 `);
 
 app.use(express.json({ limit: "1mb" }));
-app.use(express.static(__dirname));
-app.get("/",(req, res) => {
-res.sendFile(path.join(__dirname,"index.html"));
-});
-app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname,"index.html"));
-});
+app.use(express.static(path.join(__dirname, "public")));
 
 function makeToken(user) {
   return jwt.sign({ id: user.id, name: user.name, email: user.email }, JWT_SECRET, { expiresIn: "7d" });
